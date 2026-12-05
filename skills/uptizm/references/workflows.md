@@ -60,7 +60,7 @@ Mind the unit: `uptime_ratio` is a fraction (`0.9921` is 99.21%), while fields n
 
 ## Build a board
 
-A board is up to 20 tiles, each one signal (`status`, `response_time`, `uptime` or `metric`) of one monitor.
+A board is up to 20 tiles. A monitor tile shows one signal (`status`, `response_time`, `uptime` or `metric`) of one monitor and takes `monitor_id`. A team-wide tile reads every monitor of the team, or the subset in `monitor_ids` (at most 50): `status_grid` (card), `summary` (card, up and down counts), `incidents` (list, active only) or `timeline` (chart, a status strip per monitor). A team-wide tile takes no `monitor_id`.
 
 1. `BoardGet` (`GET /board`) reads the current tiles.
 2. `BoardReplace` (`PUT /board`) replaces the whole list: send every tile to keep, in display order. An empty list clears it.
