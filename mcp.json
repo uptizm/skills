@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "uptizm": {
+      "type": "streamable-http",
+      "url": "https://mcp.uptizm.com",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.uptizm.com/oauth/authorize",
+            "tokenUrl": "https://mcp.uptizm.com/oauth/token",
+            "registrationUrl": "https://mcp.uptizm.com/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

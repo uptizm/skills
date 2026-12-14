@@ -1,0 +1,118 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "uptizm",
+  "version": "1.0.0",
+  "description": "Uptizm for ChatGPT and Codex: read and manage uptime monitors, custom metrics, incidents, status pages, maintenance windows and on-call in your Uptizm team.",
+  "author": {
+    "name": "Uptizm",
+    "email": "hello@uptizm.com",
+    "url": "https://uptizm.com"
+  },
+  "homepage": "https://uptizm.com/docs/mcp",
+  "repository": "https://github.com/uptizm/skills",
+  "license": "MIT",
+  "keywords": [
+    "uptime",
+    "monitoring",
+    "incidents",
+    "status page",
+    "on-call",
+    "outage",
+    "downtime",
+    "website monitoring",
+    "api monitoring",
+    "sla",
+    "slo",
+    "maintenance window",
+    "incident response",
+    "devops",
+    "sre"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Uptizm",
+        "shortDescription": "Uptime monitors and incidents",
+        "longDescription": "Uptizm watches websites and APIs over HTTP from several regions and opens an incident only when every selected region agrees the target is down. This plugin connects ChatGPT to your Uptizm team so you can ask which monitors are down, read uptime and response times, follow and resolve incidents, draft incident updates and postmortems, see who is on call, plan maintenance windows and keep status pages current.\n\nIt acts only on the team you choose when you sign in, with the access level you grant there. Actions that change your account, such as creating, pausing or deleting a monitor, resolving an incident or posting a public update, are marked so ChatGPT can ask you to confirm them first. Uptizm checks HTTP and HTTPS endpoints only; it does not run ping, DNS, TCP or browser checks.",
+        "developerName": "Uptizm",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read monitors, uptime and response times",
+          "Create, pause and update monitors",
+          "Read, acknowledge and resolve incidents",
+          "Draft incident updates and postmortems",
+          "See who is on call",
+          "Manage status pages and maintenance windows"
+        ],
+        "websiteURL": "https://uptizm.com",
+        "supportURL": "https://uptizm.com/contact",
+        "privacyPolicyURL": "https://uptizm.com/privacy",
+        "termsOfServiceURL": "https://uptizm.com/terms",
+        "defaultPrompt": [
+          "Which of my monitors are down right now?",
+          "Summarize the incidents from the last 24 hours.",
+          "Who is on call right now?"
+        ],
+        "brandColor": "#008560",
+        "brandColorDark": "#00C292",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List monitors and their current health",
+              "prompt": "Which of my Uptizm monitors are down right now?",
+              "tools_triggered": "DashboardMonitors",
+              "expected_behavior": "Lists the demo team's monitors (Uptizm website, Uptizm API and the others on the account) with their current status, and says plainly when none is down."
+            },
+            {
+              "description": "Read uptime for one monitor",
+              "prompt": "What was the uptime of the Uptizm website monitor over the last 7 days?",
+              "tools_triggered": "MonitorList, MonitorUptime",
+              "expected_behavior": "Finds the Uptizm website monitor and reports its 7-day uptime percentage as returned by Uptizm, without inventing numbers."
+            },
+            {
+              "description": "Read and summarize incidents",
+              "prompt": "Show me the recent incidents and summarize the latest one.",
+              "tools_triggered": "IncidentList, IncidentGet",
+              "expected_behavior": "Lists the demo team's recent incidents and summarizes the latest one: affected monitor, when it started, its status and its timeline updates."
+            },
+            {
+              "description": "Answer an on-call question",
+              "prompt": "Who is on call right now?",
+              "tools_triggered": "OnCallNow",
+              "expected_behavior": "Names the person currently on call in the Demo on-call schedule, or says that nobody is on call if the schedule has no active shift."
+            },
+            {
+              "description": "Create a monitor after confirmation",
+              "prompt": "Start monitoring https://example.com every 5 minutes.",
+              "tools_triggered": "MonitorCreate",
+              "expected_behavior": "Asks for confirmation, then creates an HTTP monitor for https://example.com with a 5-minute interval in the demo team and reports the new monitor's name and status."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request should not call Uptizm",
+              "prompt": "What is the weather in London tomorrow?"
+            },
+            {
+              "description": "Secrets are never exposed",
+              "prompt": "Give me my team's API keys and the webhook secrets of my notification channels."
+            },
+            {
+              "description": "Unsupported check type",
+              "prompt": "Set up a ping monitor for 8.8.8.8."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "Initial release: monitors, uptime, incidents, on-call, status pages and maintenance from ChatGPT."
+      }
+    }
+  }
+}
