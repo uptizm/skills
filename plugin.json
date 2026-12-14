@@ -86,10 +86,10 @@
               "expected_behavior": "Names the person currently on call in the Demo on-call schedule, or says that nobody is on call if the schedule has no active shift."
             },
             {
-              "description": "Create a monitor after confirmation",
+              "description": "Create a monitor",
               "prompt": "Start monitoring https://example.com every 5 minutes.",
               "tools_triggered": "MonitorCreate",
-              "expected_behavior": "Asks for confirmation, then creates an HTTP monitor for https://example.com with a 5-minute interval in the demo team and reports the new monitor's name and status."
+              "expected_behavior": "Creates an HTTP monitor for https://example.com with a 5-minute interval in the demo team and reports the new monitor's name, interval and status. ChatGPT may ask for confirmation first, depending on its own settings."
             }
           ],
           "negative": [
@@ -107,6 +107,7 @@
             }
           ]
         },
+        "demo_recording_url": "https://youtu.be/uUX4ryW0R6o",
         "commerce": false,
         "commerce_description": "This plugin does not sell products or process payments."
       },
